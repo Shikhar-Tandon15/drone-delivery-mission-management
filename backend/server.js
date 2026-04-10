@@ -8,12 +8,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-/* DATABASE CONNECTION */
 mongoose.connect("mongodb://127.0.0.1:27017/drone_mission_db")
     .then(() => console.log("MongoDB Connected"))
     .catch((err) => console.log(err));
 
-/* SCHEMA */
 const missionSchema = new mongoose.Schema({
     missionId: {
         type: String,
@@ -49,7 +47,6 @@ const missionSchema = new mongoose.Schema({
 
 const Mission = mongoose.model("Mission", missionSchema);
 
-/* SEARCH API */
 app.post("/api/search", async (req, res) => {
     try {
         let { missionId, operatorId } = req.body;
@@ -83,7 +80,6 @@ app.post("/api/search", async (req, res) => {
     }
 });
 
-/* UPDATE API */
 app.put("/api/update/:missionId/:operatorId", async (req, res) => {
     try {
         const { missionId, operatorId } = req.params;
@@ -139,12 +135,10 @@ app.put("/api/update/:missionId/:operatorId", async (req, res) => {
     }
 });
 
-/* ROOT ROUTE */
 app.get("/", (req, res) => {
     res.send("Drone Mission Management API Running");
 });
 
-/* SERVER START */
 app.listen(5000, () => {
     console.log("Server Running on Port 5000");
 });
